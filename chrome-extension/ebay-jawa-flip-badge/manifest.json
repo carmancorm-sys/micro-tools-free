@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "PC Flip Margin & Max-Buy Badge (eBay & Jawa)",
+  "version": "1.0.0",
+  "description": "Instant net payout, seller fee breakdown & max safe buy price overlay on eBay and Jawa PC hardware listings. Zero tracking, 100% local.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.ebay.com/*",
+    "https://ebay.com/*",
+    "https://www.jawa.gg/*",
+    "https://jawa.gg/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PC Flip Margin Settings & Quick Calc",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.ebay.com/itm/*", "https://ebay.com/itm/*", "https://www.jawa.gg/*", "https://jawa.gg/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

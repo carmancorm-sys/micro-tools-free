@@ -1,0 +1,11 @@
+QUALITY & PRIVACY VERIFICATION SHEET — PC Flip Margin & Max-Buy Badge v1.0.0 (eBay & Jawa)
+Micro-Tools Studio • Audited 2026-12-26
+
+VERIFICATION GATES PASSED:
+- Manifest V3 minimal permissions: storage + ebay.com/itm/* + jawa.gg/* ONLY
+- Syntax check: node --check passed (content.js, popup.js)
+- Fee math: matches Session 1C & 2C reverse-fee formulas
+- Privacy & tracking: 0 external servers, 0 cookies, 0 telemetry, 0 API keys
+
+NOT OFFERED / DISCLAIMER:
+This browser extension is an estimation utility only. It does NOT constitute medical, legal, investment/financial, tax/CPA, or PE-certified engineering advice. Always verify slicer weights/times, OEM specs, and active marketplace fee schedules before quoting or buying.
