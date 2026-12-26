@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { width: 320px; margin: 0; padding: 14px; font-family: "Segoe UI", system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+    h1 { margin: 0 0 2px; font-size: 15px; color: #2dd4bf; }
+    .sub { font-size: 11px; color: #94a3b8; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #cbd5e1; font-weight: 600; }
+    input { width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 6px; border: 1px solid #334155; background: #0b1120; color: #93c5fd; font-weight: 700; font-size: 12px; }
+    .sep { border-top: 1px solid #1e293b; margin: 11px 0; }
+    .res { background: #111a2e; border: 1px solid #1e3a3a; border-radius: 8px; padding: 10px; font-size: 12px; }
+    .row { display: flex; justify-content: space-between; margin: 3px 0; }
+    .row.hl { color: #2dd4bf; font-weight: 800; font-size: 14px; border-top: 1px solid #26344d; padding-top: 6px; margin-top: 6px; }
+    .btn { width: 100%; margin-top: 10px; padding: 8px; border: none; border-radius: 7px; background: #14b8a6; color: #05221f; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+    .saved { font-size: 11px; color: #86efac; text-align: center; height: 14px; margin-top: 4px; }
+    .foot { margin-top: 8px; text-align: center; font-size: 10.5px; color: #64748b; }
+    .foot a { color: #5eead4; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>3D Print Cost Badge</h1>
+  <div class="sub">MakerWorld &amp; Printables live overlay settings</div>
+
+  <div class="grid">
+    <label>Spool Price ($/kg)<input id="spoolPrice" type="number" step="0.5" value="19.99" /></label>
+    <label>Machine Cost ($/hr)<input id="machHr" type="number" step="0.05" value="0.36" /></label>
+    <label>AMS/Fail Buffer (%)<input id="failPct" type="number" step="1" value="8" /></label>
+    <label>Labor + Pack ($)<input id="laborPack" type="number" step="0.25" value="3.30" /></label>
+    <label>Shipping ($)<input id="shipping" type="number" step="0.25" value="4.75" /></label>
+    <label>Platform Fee (%)<input id="feePct" type="number" step="0.5" value="9.5" /></label>
+    <label>Fixed Fee ($)<input id="feeFix" type="number" step="0.05" value="0.45" /></label>
+    <label>Target Margin (%)<input id="marginPct" type="number" step="1" value="35" /></label>
+  </div>
+
+  <button id="saveBtn" class="btn">Save Default Profile</button>
+  <div id="savedMsg" class="saved"></div>
+
+  <div class="sep"></div>
+  <div class="sub" style="margin-bottom:6px">Quick Manual Check</div>
+  <div class="grid" style="margin-bottom:8px">
+    <label>Filament (g)<input id="qGrams" type="number" step="1" value="158" /></label>
+    <label>Print Time (hrs)<input id="qHours" type="number" step="0.1" value="3.8" /></label>
+  </div>
+  <div class="res">
+    <div class="row"><span>True Cost</span><strong id="qCost">$0.00</strong></div>
+    <div class="row"><span>Break-Even</span><strong id="qEven">$0.00</strong></div>
+    <div class="row hl"><span>Rec. Price (.99)</span><span id="qRec">$0.00</span></div>
+    <div class="row"><span>Net Profit</span><strong id="qProf">$0.00</strong></div>
+  </div>
+  <div class="foot"><a href="https://micro-tools-studio.pinplormac.workers.dev/3d-print-calc" target="_blank" rel="noopener">Free AMS Web Calc</a> · <a href="https://carmancorm.gumroad.com/l/kpyvlr" target="_blank" rel="noopener">25-SKU Excel Suite</a></div>
+  <script src="popup.js"></script>
+</body>
+</html>
