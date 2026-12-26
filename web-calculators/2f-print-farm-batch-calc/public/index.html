@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>3D Print Farm Batch Time, Spool Count &amp; Failure Waste Estimator — Free</title>
+<meta name="description" content="Free client-side 3D print farm batch planner: split multi-unit jobs across N printers, count filament spools with AMS purge waste, and quantify monthly failure losses."/>
+<style>
+:root{--bg:#0b1120;--p:#111a2e;--b:#26344d;--t:#e2e8f0;--m:#94a3b8;--c:#10b981;--a:#f59e0b;--i:#0b1426}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 80% 10%,rgba(16,185,129,.14),transparent 36%),var(--bg);color:var(--t);line-height:1.45}
+.w{max-width:1080px;margin:0 auto;padding:26px 20px 44px}
+.hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding:22px 26px;border-radius:14px;background:linear-gradient(135deg,#0f172a,#065f46);border:1px solid #10b981;margin-bottom:18px}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.1px;color:#d1fae5;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+h1{margin:0 0 6px;font-size:clamp(24px,3vw,32px)}.acc{color:#6ee7b7}.hero p{margin:0;color:#d1fae5;max-width:620px;font-size:14px}
+.btn{padding:10px 16px;border-radius:9px;font-weight:700;font-size:13px;text-decoration:none;border:none;display:inline-flex;align-items:center}
+.bp{background:#10b981;color:#052e16}.bs{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.k{background:var(--p);border:1px solid var(--b);border-top:3px solid var(--c);border-radius:12px;padding:14px}.k.a{border-top-color:var(--a)}
+.k span{display:block;font-size:10.5px;font-weight:700;color:var(--m);letter-spacing:.8px}.k strong{display:block;font-size:24px;color:#fff;margin-top:3px}.k small{color:#6ee7b7;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:var(--p);border:1px solid var(--b);border-radius:14px;padding:20px}
+.card h2{margin:0 0 12px;font-size:15px;border-bottom:1px solid var(--b);padding-bottom:8px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;font-weight:600}
+input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:var(--i);color:#6ee7b7;font-weight:700;font-size:13px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #1e293b;font-size:13px}.row.hl{color:#6ee7b7;font-weight:800;font-size:14.5px}
+.cta{margin-top:20px;padding:18px 22px;border-radius:14px;background:#111a2e;border:1px solid #10b98155;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.foot{margin-top:20px;text-align:center;font-size:12px;color:var(--m)}.foot a{color:#6ee7b7}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<header class="hero"><div><span class="pill">FREE PRINT FARM TOOL • ZERO LOGIN • CLIENT-SIDE</span>
+<h1>Print Farm <span class="acc">Batch &amp; Spool</span> Estimator</h1>
+<p>Split multi-unit orders across N printers, calculate total spools needed with AMS purge &amp; failure buffers, and see annual failure waste cost.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn bs" href="/">← All Tools</a><a class="btn bp" href="/3d-print-calc">Per-Unit Pricing Calc →</a></div></header>
+<div class="kpis">
+  <div class="k"><span>WALL-CLOCK TURNAROUND</span><strong id="kDays">0.0 days</strong><small id="kTotHr">0 total print hrs</small></div>
+  <div class="k"><span>TOTAL FILAMENT NEEDED</span><strong id="kKg">0.00 kg</strong><small id="kSpools">0 spools (1 kg)</small></div>
+  <div class="k"><span>EST. BATCH FILAMENT COST</span><strong id="kMat">$0.00</strong><small id="kMach">+$0.00 machine</small></div>
+  <div class="k a"><span>FAILURE WASTE COST</span><strong id="kFail">$0.00</strong><small id="kFailYr">$0 / yr at 1×/mo</small></div>
+</div>
+<div class="grid">
+  <section class="card"><h2>1. Batch Order &amp; Fleet Inputs</h2><div class="f">
+    <label>Order Quantity (units)<input id="qty" type="number" min="1" value="30"/></label>
+    <label>Active Printers (fleet)<input id="printers" type="number" min="1" value="3"/></label>
+    <label>Print Hours / Unit<input id="hrs" type="number" step="0.1" value="3.8"/></label>
+    <label>Effective Run Hrs / Printer / Day<input id="runDay" type="number" step="1" min="1" max="24" value="16"/></label>
+    <label>Plate Turnaround (min / batch)<input id="swap" type="number" step="1" value="10"/></label>
+    <label>Units per Build Plate<input id="perPlate" type="number" min="1" value="1"/></label>
+  </div><div style="margin-top:12px">
+    <div class="row"><span>Total Plates to Run</span><strong id="oPlates">0</strong></div>
+    <div class="row"><span>Total Fleet Hours (incl. swaps)</span><strong id="oFleetHr">0.0 hrs</strong></div>
+    <div class="row hl"><span>Turnaround per Printer</span><span id="oTurn">0.0 days</span></div>
+  </div></section>
+  <section class="card"><h2>2. Filament, AMS Waste &amp; Failure Buffer</h2><div class="f">
+    <label>Model Weight / Unit (g)<input id="partG" type="number" step="1" value="92"/></label>
+    <label>AMS Purge + Tower / Unit (g)<input id="wasteG" type="number" step="1" value="66"/></label>
+    <label>Spool Size (g)<input id="spoolG" type="number" step="100" value="1000"/></label>
+    <label>Spool Price ($)<input id="spoolP" type="number" step="0.5" value="19.99"/></label>
+    <label>Failure Rate (%)<input id="failPct" type="number" step="0.5" value="6"/></label>
+    <label>Machine Cost ($/hr)<input id="machHr" type="number" step="0.05" value="0.36"/></label>
+  </div><div style="margin-top:12px">
+    <div class="row"><span>Base Filament (excl. failures)</span><strong id="oBaseG">0 g</strong></div>
+    <div class="row"><span>Failure Buffer Filament</span><strong id="oFailG">0 g</strong></div>
+    <div class="row"><span>Exact Spools to Order (rounded up)</span><strong id="oSpools">0</strong></div>
+    <div class="row hl"><span>Total Direct Batch Cost</span><span id="oTotCost">$0.00</span></div>
+  </div></section>
+</div>
+<section class="cta"><div><h2 style="margin:0 0 4px;font-size:17px">Need exact Etsy reverse-fee pricing &amp; 25-SKU inventory tracking?</h2><p style="margin:0;color:#cbd5e1;font-size:13px">Grab the zero-macro Excel + Google Sheets 3D Printing Profit &amp; AMS Suite — built for Bambu Lab, Prusa &amp; Creality sellers.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn bp" href="https://carmancorm.gumroad.com/l/kpyvlr" target="_blank" rel="noopener">Get 1A Pricing Suite ($19) →</a><a class="btn bs" href="https://carmancorm.gumroad.com/l/wohasw" target="_blank" rel="noopener">Maker + Robotics Bundle ($39)</a></div></section>
+<footer class="foot">Built by <strong>Micro-Tools Studio</strong> • Zero login, zero tracking, client-side<br/><a href="/3d-print-calc">3D Print Calc</a> · <a href="/meche-robotics-calc">MechE &amp; Robotics Calc</a> · <a href="/battery-awg-calc">LiPo &amp; AWG Calc</a> · <a href="/pc-calc">PC Build &amp; Flip Calc</a> · <a href="/pcvr-planner">PCVR Planner</a> · <a href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener">GitHub</a></footer>
+</div><script>
+const $=id=>document.getElementById(id),n=id=>Number($(id).value||0),fmt=v=>`$${v.toFixed(2)}`;
+function run(){
+  const qty=Math.max(1,n('qty')),pr=Math.max(1,n('printers')),pp=Math.max(1,n('perPlate'));
+  const plates=Math.ceil(qty/pp),baseHr=qty*n('hrs'),swapHr=(plates*n('swap'))/60;
+  const fail=n('failPct')/100,totHr=(baseHr+swapHr)*(1+fail);
+  const perPrDay=Math.max(1,n('runDay')),days=totHr/(pr*perPrDay);
+  $('kDays').textContent=`${days.toFixed(1)} days`;$('kTotHr').textContent=`${totHr.toFixed(1)} total print hrs`;
+  $('oPlates').textContent=String(plates);$('oFleetHr').textContent=`${totHr.toFixed(1)} hrs`;$('oTurn').textContent=`${days.toFixed(2)} days`;
+  const baseG=qty*(n('partG')+n('wasteG')),failG=baseG*fail,totG=baseG+failG;
+  const spG=Math.max(100,n('spoolG')),spools=Math.ceil(totG/spG),ppg=n('spoolP')/spG;
+  const matCost=totG*ppg,machCost=totHr*n('machHr'),failDollar=failG*ppg+(totHr-baseHr-swapHr)*n('machHr');
+  $('kKg').textContent=`${(totG/1000).toFixed(2)} kg`;$('kSpools').textContent=`${spools} spools (${spG} g)`;
+  $('kMat').textContent=fmt(matCost);$('kMach').textContent=`+${fmt(machCost)} machine`;
+  $('kFail').textContent=fmt(failDollar);$('kFailYr').textContent=`${fmt(failDollar*12)} / yr at 1×/mo`;
+  $('oBaseG').textContent=`${Math.round(baseG).toLocaleString()} g`;$('oFailG').textContent=`${Math.round(failG).toLocaleString()} g`;
+  $('oSpools').textContent=`${spools} spool(s)`;$('oTotCost').textContent=fmt(matCost+machCost);
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',run));run();
+</script></body></html>
