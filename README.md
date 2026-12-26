@@ -5,10 +5,10 @@ Open-source client-side calculators and a lightweight Chrome extension — **zer
 ## Live Free Web Calculators
 | Tool | Live URL | What It Does |
 | :--- | :--- | :--- |
-| **3D Print Cost & AMS Waste** | [Launch →](https://micro-tools-studio.pinplormac.workers.dev/3d-print-calc) | Bambu Lab purge waste, prime tower, wear, electricity, failure buffer & exact Etsy reverse-fee math + PDF quote export |
-| **MechE & Robotics Quick Calc** | [Launch →](https://micro-tools-studio.pinplormac.workers.dev/meche-robotics-calc) | Motor & gearbox 9-ratio sweep (inertia mismatch, SI + Imperial), ASME Y14.5 1D tolerance stack-up, beam deflection & ISO M2–M12 bolt torque |
-| **PC Build, PSU & Flip Profit** | [Launch →](https://micro-tools-studio.pinplormac.workers.dev/pc-calc) | Build budget, PSU headroom (×1.35), $/FPS value & reverse fees for eBay, Jawa & Facebook flips |
-| **PCVR & Sim-Rig Planner** | [Launch →](https://micro-tools-studio.pinplormac.workers.dev/pcvr-planner) | Per-eye pixel rate, wireless/Link bitrate overhead, room-scale playspace check & VR rig budget |
+| **3D Print Cost & AMS Waste** | [Launch →](https://micro-tools-studio.pages.dev/3d-print-calc) | Bambu Lab purge waste, prime tower, wear, electricity, failure buffer & exact Etsy reverse-fee math + PDF quote export |
+| **MechE & Robotics Quick Calc** | [Launch →](https://micro-tools-studio.pages.dev/meche-robotics-calc) | Motor & gearbox 9-ratio sweep (inertia mismatch, SI + Imperial), ASME Y14.5 1D tolerance stack-up, beam deflection & ISO M2–M12 bolt torque |
+| **PC Build, PSU & Flip Profit** | [Launch →](https://micro-tools-studio.pages.dev/pc-calc) | Build budget, PSU headroom (×1.35), $/FPS value & reverse fees for eBay, Jawa & Facebook flips |
+| **PCVR & Sim-Rig Planner** | [Launch →](https://micro-tools-studio.pages.dev/pcvr-planner) | Per-eye pixel rate, wireless/Link bitrate overhead, room-scale playspace check & VR rig budget |
 
 ## Free Chrome Extension (Manifest V3)
 - **`chrome-extension/3d-print-cost-badge/`** — Floating cost & reverse-fee overlay for **MakerWorld** and **Printables** (`v1.0.1`, full SPA navigation support, `storage` permission only).
