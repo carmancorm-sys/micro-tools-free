@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>3D Print Cost, Bambu AMS Waste &amp; Etsy Reverse-Fee Calculator</title>
+  <meta name="description" content="Free client-side 3D printing pricing calculator with Bambu AMS purge waste, prime tower, printer depreciation, electricity, failure buffer, and exact Etsy reverse-fee math." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <span class="pill">FREE TOOL • 100% CLIENT-SIDE • $0 SIGNUP</span>
+        <h1>3D Print Cost &amp; <span class="accent">AMS Waste</span> Calculator</h1>
+        <p>Price Bambu Lab, Prusa &amp; Creality prints accurately — including purge waste, prime towers, failure buffer, wear &amp; exact reverse marketplace fees.</p>
+      </div>
+      <div class="hero-actions no-print">
+        <button id="btnPrint" class="btn-secondary">Export PDF Quote</button>
+        <a id="ctaTop" class="btn-primary" href="#upgrade">Get Full Excel / Sheets Suite →</a>
+      </div>
+    </header>
+
+    <div class="kpi-row">
+      <div class="kpi"><span class="kl">TRUE LANDED COST</span><strong id="kCost">$0.00</strong></div>
+      <div class="kpi amber"><span class="kl">BREAK-EVEN FLOOR</span><strong id="kEven">$0.00</strong></div>
+      <div class="kpi teal"><span class="kl">RECOMMENDED (.99)</span><strong id="kRec">$0.00</strong></div>
+      <div class="kpi green"><span class="kl">NET PROFIT / UNIT</span><strong id="kProfit">$0.00</strong><small id="kMargin">0.0% margin</small></div>
+    </div>
+
+    <main class="grid">
+      <section class="card">
+        <h2>1. Job, Filament &amp; AMS Waste Inputs</h2>
+        <div class="fields">
+          <label class="full">Part / Quote Name<input id="partName" type="text" value="Multi-Color Gridfinity Organizer (4-Color AMS)" /></label>
+          <label>Printer Profile<select id="printer"></select></label>
+          <label>Filament Profile<select id="filament"></select></label>
+          <label>Part Filament (g)<input id="partG" type="number" step="0.1" min="0" value="92" /></label>
+          <label>AMS Purge / Flush Waste (g)<input id="purgeG" type="number" step="0.1" min="0" value="48" /></label>
+          <label>Prime Tower (g)<input id="towerG" type="number" step="0.1" min="0" value="18" /></label>
+          <label>Support / Brim (g)<input id="supportG" type="number" step="0.1" min="0" value="0" /></label>
+          <label>Print Time (hrs)<input id="hours" type="number" step="0.1" min="0.01" value="3.8" /></label>
+          <label>Failure Buffer (%)<input id="failPct" type="number" step="0.5" min="0" max="80" value="6" /></label>
+          <label>Post-Process &amp; Pack (min)<input id="laborMin" type="number" step="1" min="0" value="6" /></label>
+          <label>Labor Rate ($/hr)<input id="laborRate" type="number" step="1" min="0" value="20" /></label>
+          <label>Hardware / Inserts ($)<input id="hardware" type="number" step="0.05" min="0" value="0.45" /></label>
+          <label>Packaging / Label ($)<input id="packaging" type="number" step="0.05" min="0" value="0.85" /></label>
+          <label>Shipping Paid by You ($)<input id="shipActual" type="number" step="0.25" min="0" value="4.75" /></label>
+          <label>Target Net Margin (%)<input id="targetMargin" type="number" step="1" min="0" max="75" value="35" /></label>
+          <label>Sales Platform<select id="platform"></select></label>
+          <label>Batch Quantity<input id="batchQty" type="number" step="1" min="1" value="1" /></label>
+        </div>
+        <div class="mini-note no-print">
+          Inputs auto-save in your browser (<code>localStorage</code>). <button id="btnReset" class="link-btn">Reset to sample</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Cost Breakdown &amp; Reverse-Fee Pricing</h2>
+        <table class="tbl">
+          <tbody id="breakdownBody"></tbody>
+        </table>
+
+        <h3>3-Tier Pricing Ladder</h3>
+        <div class="ladder">
+          <div class="tier"><span>Wholesale (15% net)</span><strong id="tWhole">$0.00</strong><small>MOQ 10+</small></div>
+          <div class="tier main"><span>Retail (Target)</span><strong id="tRetail">$0.00</strong><small>Rounded .99</small></div>
+          <div class="tier"><span>Custom / Rush (+15%)</span><strong id="tRush">$0.00</strong><small>Priority</small></div>
+        </div>
+
+        <h3>Batch Summary (<span id="bQtyLbl">1</span>× Units)</h3>
+        <div class="batch-bar">
+          <div><span>Total Revenue</span><strong id="bRev">$0.00</strong></div>
+          <div><span>Total Net Profit</span><strong id="bProf">$0.00</strong></div>
+          <div><span>Profit / Print Hr</span><strong id="bProfHr">$0.00</strong></div>
+        </div>
+      </section>
+    </main>
+
+    <section id="upgrade" class="cta no-print">
+      <div>
+        <h2>Want the full 6-tab Profit &amp; Inventory Suite?</h2>
+        <p>Track <strong>25+ SKUs side-by-side</strong>, spool stock with automatic <code>LOW STOCK</code> alerts, editable printer &amp; filament libraries, and custom platform fee tables — <strong>zero macros</strong> (Excel + Google Sheets + 1-page PDF Guide).</p>
+      </div>
+      <div class="cta-btns">
+        <a id="gumroadLink" class="btn-primary" href="https://carmancorm.gumroad.com/l/kpyvlr" target="_blank" rel="noopener">Get Full Suite on Gumroad ($19)</a>
+        <a class="btn-secondary" href="https://carmancorm.gumroad.com/l/wohasw" target="_blank" rel="noopener">Save $9: Maker + Robotics Bundle ($39)</a>
+        <a id="hubLink" class="btn-secondary" href="/">All Free Calculators</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Built by <strong>Micro-Tools Studio</strong> • Zero tracking, zero backend • Exact formula: <code>(Cost + FixedFees) / (1 − Fee% − Margin%)</code><br />
+      <a href="/meche-robotics-calc">MechE &amp; Robotics Calc</a> · <a href="/pc-calc">PC Build &amp; Flip Calc</a> · <a href="/pcvr-planner">PCVR Planner</a> · <a href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener">Open-Source on GitHub</a>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
