@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Robotics LiPo Battery Runtime, C-Rating &amp; AWG Wire Gauge Calculator — Free</title>
+<meta name="description" content="Free client-side robotics power calculator: LiPo battery runtime, continuous &amp; peak C-rating safety check, copper AWG wire gauge sizing, voltage drop %, and power loss."/>
+<style>
+:root{--bg:#0b1120;--p:#111a2e;--b:#26344d;--t:#e2e8f0;--m:#94a3b8;--a:#f59e0b;--i:#0b1426;--g:#22c55e;--r:#ef4444;--c:#38bdf8}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 80% 10%,rgba(245,158,11,.13),transparent 38%),var(--bg);color:var(--t);line-height:1.45}
+.w{max-width:1080px;margin:0 auto;padding:26px 20px 44px}
+.hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding:22px 26px;border-radius:14px;background:linear-gradient(135deg,#0f172a,#78350f);border:1px solid #d97706;margin-bottom:18px}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.1px;color:#fef3c7;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+h1{margin:0 0 6px;font-size:clamp(24px,3vw,32px)}.acc{color:#fcd34d}.hero p{margin:0;color:#fef3c7;max-width:620px;font-size:14px}
+.btn{padding:10px 16px;border-radius:9px;font-weight:700;font-size:13px;text-decoration:none;border:none;display:inline-flex;align-items:center}
+.bp{background:#f59e0b;color:#1c1917}.bs{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.k{background:var(--p);border:1px solid var(--b);border-top:3px solid var(--a);border-radius:12px;padding:14px}.k.g{border-top-color:var(--g)}.k.c{border-top-color:var(--c)}
+.k span{display:block;font-size:10.5px;font-weight:700;color:var(--m);letter-spacing:.8px}.k strong{display:block;font-size:24px;color:#fff;margin-top:3px}.k small{color:#fcd34d;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:var(--p);border:1px solid var(--b);border-radius:14px;padding:20px}
+.card h2{margin:0 0 12px;font-size:15px;border-bottom:1px solid var(--b);padding-bottom:8px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;font-weight:600}
+input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:var(--i);color:#fcd34d;font-weight:700;font-size:13px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #1e293b;font-size:13px}.row.hl{color:#fcd34d;font-weight:800;font-size:14.5px}
+.ok{color:#4ade80}.bad{color:#f87171}
+.cta{margin-top:20px;padding:18px 22px;border-radius:14px;background:#111a2e;border:1px solid #f59e0b55;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.foot{margin-top:20px;text-align:center;font-size:12px;color:var(--m)}.foot a{color:#fcd34d}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<header class="hero"><div><span class="pill">FREE ROBOTICS TOOL • ZERO LOGIN • CLIENT-SIDE</span>
+<h1>LiPo Runtime &amp; <span class="acc">AWG Wire Gauge</span> Calc</h1>
+<p>Size robot battery packs, verify continuous &amp; peak C-rating limits, and pick the exact copper AWG wire gauge to prevent voltage brownouts.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn bs" href="/">← All Tools</a><a class="btn bp" href="/meche-robotics-calc">Motor &amp; Gear Calc →</a></div></header>
+<div class="kpis">
+  <div class="k g"><span>EST. RUNTIME (80% DOD)</span><strong id="kRun">0 min</strong><small id="kWh">0 Wh usable</small></div>
+  <div class="k"><span>PACK C-RATING CHECK</span><strong id="kCStat">SAFE</strong><small id="kCLoad">0 A / 0 A max</small></div>
+  <div class="k c"><span>RECOMMENDED MIN AWG</span><strong id="kAwg">14 AWG</strong><small id="kConn">XT60 class</small></div>
+  <div class="k"><span>VOLTAGE DROP (ROUND-TRIP)</span><strong id="kDrop">0.00 V</strong><small id="kDropPct">0.0% drop</small></div>
+</div>
+<div class="grid">
+  <section class="card"><h2>1. Battery Pack &amp; Subsystem Load</h2><div class="f">
+    <label>LiPo Cell Count<select id="cells"><option value="2">2S (7.4V nom)</option><option value="3">3S (11.1V nom)</option><option value="4" selected>4S (14.8V nom)</option><option value="6">6S (22.2V nom)</option></select></label>
+    <label>Capacity (mAh)<input id="mah" type="number" step="100" value="5000"/></label>
+    <label>Cont. C-Rating<input id="cRate" type="number" step="5" value="35"/></label>
+    <label>Usable Depth of Discharge (%)<input id="dod" type="number" step="5" value="80"/></label>
+    <label>Avg Drive Current (A)<input id="iDrive" type="number" step="0.5" value="8.5"/></label>
+    <label>Peak / Stall Current (A)<input id="iPeak" type="number" step="1" value="42"/></label>
+    <label>Electronics / MCU / Sensors (A)<input id="iElec" type="number" step="0.2" value="1.8"/></label>
+    <label>Duty Factor (Active %)<input id="duty" type="number" step="5" value="75"/></label>
+  </div><div style="margin-top:12px">
+    <div class="row"><span>Average Draw (incl. duty)</span><strong id="oAvg">0.0 A</strong></div>
+    <div class="row"><span>Pack Energy (Nominal)</span><strong id="oWh">0.0 Wh</strong></div>
+    <div class="row hl"><span>Max Safe Continuous Amps</span><span id="oMaxA">0 A</span></div>
+  </div></section>
+  <section class="card"><h2>2. Copper AWG Wire Sizing &amp; Voltage Drop</h2><div class="f">
+    <label>Run Current (A)<input id="wAmps" type="number" step="1" value="25"/></label>
+    <label>One-Way Wire Length (m)<input id="wLen" type="number" step="0.1" value="0.8"/></label>
+    <label>Max Allowed V-Drop (%)<input id="wMaxDrop" type="number" step="0.5" value="3.0"/></label>
+    <label>Selected Wire Gauge<select id="awgSel">
+      <option value="22">22 AWG (0.33 mm²)</option><option value="20">20 AWG (0.52 mm²)</option>
+      <option value="18">18 AWG (0.82 mm²)</option><option value="16">16 AWG (1.31 mm²)</option>
+      <option value="14" selected>14 AWG (2.08 mm²)</option><option value="12">12 AWG (3.31 mm²)</option>
+      <option value="10">10 AWG (5.26 mm²)</option><option value="8">8 AWG (8.37 mm²)</option>
+    </select></label>
+  </div><div style="margin-top:12px">
+    <div class="row"><span>Round-Trip Wire Resistance</span><strong id="oOhm">0.000 Ω</strong></div>
+    <div class="row"><span>Resistive Heat Loss (I²R)</span><strong id="oLoss">0.0 W</strong></div>
+    <div class="row"><span>Suggested Connector Class</span><strong id="oConn">XT60</strong></div>
+    <div class="row hl"><span>Drop Check vs Target</span><span id="oDropStat">PASS</span></div>
+  </div></section>
+</div>
+<section class="cta"><div><h2 style="margin:0 0 4px;font-size:17px">Pair with Mechanical Sizing &amp; Tolerance Stack-Ups</h2><p style="margin:0;color:#cbd5e1;font-size:13px">Full 6-tab zero-macro MechE &amp; Robotics Suite (Motor/Gear Sweep, ASME Y14.5 Stack-Up, Beam Deflection &amp; ISO M2–M12 Torque).</p></div>
+<a class="btn bp" href="https://carmancorm.gumroad.com/l/jhegqr" target="_blank" rel="noopener">Get MechE Suite ($29) →</a></section>
+<footer class="foot">Preliminary sizing reference only • Verify ampacity &amp; thermal ratings • Built by <strong>Micro-Tools Studio</strong><br/><a href="/3d-print-calc">3D Print Calc</a> · <a href="/meche-robotics-calc">MechE &amp; Robotics Calc</a> · <a href="/print-batch-calc">Print Farm Batch Calc</a> · <a href="/pc-calc">PC Build &amp; Flip Calc</a> · <a href="/pcvr-planner">PCVR Planner</a> · <a href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener">GitHub</a></footer>
+</div><script>
+const AWG={22:[0.326,5],20:[0.518,8],18:[0.823,12],16:[1.309,18],14:[2.081,27],12:[3.309,38],10:[5.261,55],8:[8.367,80]};
+const RHO=1.68e-8;
+const $=id=>document.getElementById(id),n=id=>Number($(id).value||0);
+function connFor(a){return a<=15?'XT30 / JST':a<=45?'XT60':a<=80?'XT90':'AS150 / Anderson 120A';}
+function run(){
+  const s=Number($('cells').value),vNom=s*3.7,ah=n('mah')/1000,wh=ah*vNom,uWh=wh*(n('dod')/100);
+  const avgI=n('iDrive')*(n('duty')/100)+n('iElec'),maxC=ah*n('cRate');
+  const hrs=avgI>0?(ah*(n('dod')/100))/avgI:0,mins=hrs*60;
+  $('kRun').textContent=`${Math.round(mins)} min`;$('kWh').textContent=`${uWh.toFixed(1)} Wh usable`;
+  $('oAvg').textContent=`${avgI.toFixed(2)} A`;$('oWh').textContent=`${wh.toFixed(1)} Wh`;$('oMaxA').textContent=`${maxC.toFixed(1)} A`;
+  const peak=n('iPeak')+n('iElec'),okC=peak<=maxC*1.25&&avgI<=maxC;
+  $('kCStat').textContent=okC?'SAFE':'OVERLOAD';$('kCStat').className=okC?'ok':'bad';
+  $('kCLoad').textContent=`${peak.toFixed(0)}A peak / ${maxC.toFixed(0)}A cont`;
+  const wI=n('wAmps'),len=n('wLen')*2,maxDrop=n('wMaxDrop')/100;
+  const sel=Number($('awgSel').value),[mm2]=AWG[sel];
+  const ohm=RHO*len/(mm2*1e-6),vd=wI*ohm,vdp=vNom>0?(vd/vNom)*100:0,loss=wI*wI*ohm;
+  let rec=8;
+  for(const g of [22,20,18,16,14,12,10,8]){
+    const r=RHO*len/(AWG[g][0]*1e-6),dp=vNom>0?(wI*r)/vNom:1;
+    if(dp<=maxDrop&&wI<=AWG[g][1]){rec=g;break;}
+  }
+  $('kAwg').textContent=`${rec} AWG`;$('kConn').textContent=connFor(wI);$('oConn').textContent=connFor(wI);
+  $('kDrop').textContent=`${vd.toFixed(2)} V`;$('kDropPct').textContent=`${vdp.toFixed(2)}% of ${vNom.toFixed(1)}V`;
+  $('oOhm').textContent=`${ohm.toFixed(4)} Ω`;$('oLoss').textContent=`${loss.toFixed(1)} W`;
+  const pass=vdp<=n('wMaxDrop')&&wI<=AWG[sel][1];
+  $('oDropStat').textContent=pass?'PASS':'UPGRADE AWG';$('oDropStat').className=pass?'ok':'bad';
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',run));run();
+</script></body></html>
