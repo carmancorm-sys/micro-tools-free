@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MechE &amp; Robotics Web Calculator — Motor Sizing, Tolerance Stack &amp; Beam Check</title>
+  <meta name="description" content="Free client-side mechanical engineering & robotics calculator: motor & gearbox sizing with inertia mismatch sweep, ASME Y14.5 1D tolerance stack-up, beam deflection, and ISO M2–M12 bolt torque." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <span class="pill">FREE ENGINEERING TOOL • SI + IMPERIAL • ZERO SIGNUP</span>
+        <h1>MechE &amp; Robotics <span class="accent">Quick Calc</span></h1>
+        <p>Motor &amp; gearbox sizing, ASME Y14.5 1D tolerance stack-ups, beam deflection &amp; ISO M2–M12 bolt torque — runs 100% in your browser.</p>
+      </div>
+      <div class="hero-actions no-print">
+        <button id="btnPrint" class="btn-secondary">Export Spec Sheet PDF</button>
+        <a class="btn-primary" href="#upgrade">Get Full 6-Tab Workbook →</a>
+      </div>
+    </header>
+
+    <nav class="tabs no-print">
+      <button class="tab active" data-tab="motor">Motor &amp; Gear Sizing</button>
+      <button class="tab" data-tab="tol">Tolerance Stack-Up</button>
+      <button class="tab" data-tab="beam">Beam Deflection</button>
+      <button class="tab" data-tab="bolt">ISO Bolt Torque</button>
+    </nav>
+
+    <!-- MOTOR TAB -->
+    <section id="tab-motor" class="tab-pane active">
+      <div class="kpi-row">
+        <div class="kpi"><span class="kl">PEAK MOTOR TORQUE (SF)</span><strong id="mPeak">0.000 N·m</strong><small id="mPeakOz">0.0 oz·in</small></div>
+        <div class="kpi"><span class="kl">MOTOR SPEED</span><strong id="mRpm">0 RPM</strong><small id="mCont">0.000 N·m RMS</small></div>
+        <div class="kpi"><span class="kl">PEAK MECH. POWER</span><strong id="mPow">0.0 W</strong><small id="mHp">0.000 hp</small></div>
+        <div class="kpi green"><span class="kl">INERTIA MATCH (J_ref/J_m)</span><strong id="mJrat">0.0×</strong><small id="mBadge">OPTIMAL</small></div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h2>Mechanism &amp; Motion Inputs</h2>
+          <div class="fields">
+            <label>Drive Type<select id="mType"><option>Wheel / Mobile</option><option>Arm / Rotary</option><option>Lead Screw</option></select></label>
+            <label>Load Mass m (kg)<input id="mMass" type="number" step="0.1" value="4.5" /></label>
+            <label>Friction Coeff μ<input id="mMu" type="number" step="0.01" value="0.05" /></label>
+            <label>Wheel Radius / Arm L (m)<input id="mRad" type="number" step="0.005" value="0.08" /></label>
+            <label>Lead Screw Pitch (mm/rev)<input id="mLead" type="number" step="0.5" value="8" /></label>
+            <label>Speed (m/s or rad/s)<input id="mSpeed" type="number" step="0.1" value="1.2" /></label>
+            <label>Accel Time t_a (s)<input id="mAccel" type="number" step="0.05" value="0.5" /></label>
+            <label>Ramp / Arm Angle (°)<input id="mAngle" type="number" step="1" value="10" /></label>
+            <label>Efficiency η (%)<input id="mEff" type="number" step="1" value="78" /></label>
+            <label>Gear Ratio N (:1)<input id="mN" type="number" step="1" value="15" /></label>
+            <label>Rotor Inertia J_m (kg·m²)<input id="mJm" type="number" step="0.000001" value="0.000018" /></label>
+            <label>Safety Factor (SF)<input id="mSF" type="number" step="0.1" value="1.5" /></label>
+            <label>Continuous Duty (%)<input id="mDuty" type="number" step="5" value="65" /></label>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Instant Gear Ratio Sweep</h2>
+          <table class="tbl center">
+            <thead><tr><th>Ratio</th><th>RPM</th><th>Peak N·m</th><th>oz·in</th><th>J_ref/J_m</th><th>Power</th><th>Match</th></tr></thead>
+            <tbody id="mSweep"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOLERANCE TAB -->
+    <section id="tab-tol" class="tab-pane">
+      <div class="kpi-row">
+        <div class="kpi"><span class="kl">NOMINAL / MEAN GAP</span><strong id="tMean">0.000 mm</strong><small id="tNom">Nom 0.000 mm</small></div>
+        <div class="kpi"><span class="kl">WORST-CASE RANGE</span><strong id="tWC">0.000 to 0.000</strong><small id="tWCTol">±0.000 mm</small></div>
+        <div class="kpi"><span class="kl">RSS (3σ) RANGE</span><strong id="tRSS">0.000 to 0.000</strong><small id="tRSSTol">±0.000 mm</small></div>
+        <div class="kpi green"><span class="kl">STATISTICAL YIELD</span><strong id="tYield">100.00%</strong><small id="tStatus">PASS WC</small></div>
+      </div>
+      <div class="card">
+        <div class="row-between">
+          <h2>ASME Y14.5 1D Linear Stack (Bearing Housing Example)</h2>
+          <div class="inline-inputs">
+            <label>LSL (mm)<input id="tLSL" type="number" step="0.01" value="0.05" /></label>
+            <label>USL (mm)<input id="tUSL" type="number" step="0.05" value="1.00" /></label>
+          </div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Feature</th><th>Dir</th><th>Nom (mm)</th><th>+Tol</th><th>−Tol Mag</th><th>Mean</th><th>±t</th><th></th></tr></thead>
+          <tbody id="tRows"></tbody>
+        </table>
+        <button id="tAdd" class="btn-secondary no-print" style="margin-top:10px">+ Add Dimension Row</button>
+      </div>
+    </section>
+
+    <!-- BEAM TAB -->
+    <section id="tab-beam" class="tab-pane">
+      <div class="kpi-row">
+        <div class="kpi"><span class="kl">MAX BENDING STRESS</span><strong id="bSig">0.0 MPa</strong><small id="bYield">σy 276 MPa</small></div>
+        <div class="kpi"><span class="kl">SAFETY FACTOR</span><strong id="bSF">0.00×</strong><small id="bStatus">PASS</small></div>
+        <div class="kpi"><span class="kl">MAX DEFLECTION (δ)</span><strong id="bDef">0.000 mm</strong><small id="bDefIn">0.0000 in</small></div>
+        <div class="kpi"><span class="kl">MASS / STIFFNESS</span><strong id="bMass">0 g</strong><small id="bStiff">L/δ = 0</small></div>
+      </div>
+      <div class="card">
+        <h2>Geometry, Material &amp; Load</h2>
+        <div class="fields three">
+          <label>Material<select id="bMat"></select></label>
+          <label>Cross-Section<select id="bProf"><option>Hollow Rect</option><option>Solid Rect</option><option>Solid Rod</option><option>Hollow Pipe</option></select></label>
+          <label>Load Case<select id="bCase"><option>Cantilever (End Load)</option><option>Simply Supported (Center)</option></select></label>
+          <label>Length L (mm)<input id="bL" type="number" step="10" value="350" /></label>
+          <label>Load F (N)<input id="bF" type="number" step="5" value="65" /></label>
+          <label>Req. Safety Factor<input id="bReq" type="number" step="0.2" value="2.0" /></label>
+          <label>Width b (mm)<input id="bW" type="number" step="1" value="20" /></label>
+          <label>Height h (mm)<input id="bH" type="number" step="1" value="20" /></label>
+          <label>Wall t / OD D (mm)<input id="bT" type="number" step="0.5" value="2" /></label>
+          <label>Outer Diam D (Round, mm)<input id="bD" type="number" step="1" value="20" /></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOLT TAB -->
+    <section id="tab-bolt" class="tab-pane">
+      <div class="card">
+        <div class="row-between">
+          <h2>ISO Metric Fastener Torque, Clamp Load &amp; Drills (M2–M12)</h2>
+          <div class="inline-inputs">
+            <label>Proof σp (MPa)<input id="fProof" type="number" step="10" value="580" /></label>
+            <label>Preload (%)<input id="fPre" type="number" step="5" value="75" /></label>
+            <label>Nut Factor K<input id="fK" type="number" step="0.01" value="0.20" /></label>
+          </div>
+        </div>
+        <table class="tbl center">
+          <thead><tr><th>Size</th><th>Pitch</th><th>As (mm²)</th><th>Tap Drill</th><th>Close / Med Clear.</th><th>Clamp (N)</th><th>Torque (N·m)</th><th>Torque (lbf·in)</th></tr></thead>
+          <tbody id="fRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="upgrade" class="cta no-print">
+      <div>
+        <h2>Want the downloadable 6-tab zero-macro Excel + Google Sheets suite?</h2>
+        <p>Take it offline on corporate IT laptops — includes full editable Materials library, live unit converter, 1-page PDF Engineering Reference, and auditable standard formulas.</p>
+      </div>
+      <div class="cta-btns">
+        <a id="gumroadLink" class="btn-primary" href="https://carmancorm.gumroad.com/l/jhegqr" target="_blank" rel="noopener">Get Full Suite on Gumroad ($29)</a>
+        <a class="btn-secondary" href="https://carmancorm.gumroad.com/l/wohasw" target="_blank" rel="noopener">Save $9: Maker + Robotics Bundle ($39)</a>
+        <a id="hubLink" class="btn-secondary" href="/">All Free Calculators</a>
+      </div>
+    </section>
+
+    <footer class="foot">Preliminary sizing &amp; educational reference only • Validate critical designs with FEA &amp; physical testing • Built by <strong>Micro-Tools Studio</strong><br />
+    <a href="/3d-print-calc">3D Print &amp; AMS Calc</a> · <a href="/pc-calc">PC Build &amp; Flip Calc</a> · <a href="/pcvr-planner">PCVR Planner</a> · <a href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener">Open-Source on GitHub</a></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
