@@ -61,7 +61,8 @@
   }
 
   function parsePageStats() {
-    // Check structured spec / print-profile containers before falling back to full body text
+    try {
+      // Check structured spec / print-profile containers before falling back to full body text
     const selectors = [
       '[data-testid*="weight"]',
       '[data-testid*="print-time"]',
@@ -99,6 +100,9 @@
       detected,
       partial: grams > 0 || hours > 0,
     };
+    } catch {
+      return { grams: 0, hours: 0, detected: false, partial: false };
+    }
   }
 
   function calc(cfg, grams, hours) {
@@ -136,12 +140,20 @@
         <div class="mts-row"><span>Break-Even</span><strong id="mts-e">$0.00</strong></div>
         <div class="mts-row mts-rec"><span>Rec. Price (.99)</span><span id="mts-r">$0.00</span></div>
         <div class="mts-row"><span>Est. Net Profit</span><strong id="mts-p">$0.00</strong></div>
+        <button id="mts-copy" style="width:100%;margin-top:7px;padding:5px;border:none;border-radius:6px;background:#14b8a6;color:#05221f;font-weight:800;font-size:11px;cursor:pointer">Copy Quote Summary</button>
         <div class="mts-note" id="mts-note">Scanning model page...</div>
       </div>`;
     document.body.appendChild(box);
 
     document.getElementById('mts-g').addEventListener('input', () => { userEdited = true; updateNumbers(); });
     document.getElementById('mts-h').addEventListener('input', () => { userEdited = true; updateNumbers(); });
+    document.getElementById('mts-copy').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const summary = `3D Print Cost Est. (${document.getElementById('mts-g').value}g / ${document.getElementById('mts-h').value}h)\nTrue Cost: ${document.getElementById('mts-c').textContent} | Break-Even: ${document.getElementById('mts-e').textContent}\nRec. Price (.99): ${document.getElementById('mts-r').textContent} | Net Profit: ${document.getElementById('mts-p').textContent}\n${location.href}`;
+      navigator.clipboard?.writeText(summary).then(() => {
+        const b = e.currentTarget; b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Copy Quote Summary'; }, 1600);
+      });
+    });
     document.getElementById('mts-rescan').addEventListener('click', (e) => {
       e.stopPropagation();
       userEdited = false;

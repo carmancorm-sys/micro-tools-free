@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "3D Print Cost & Profit Badge (MakerWorld & Printables)",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Instant filament cost, Bambu AMS purge waste buffer, machine wear, electricity & Etsy reverse-fee sale price overlay on MakerWorld & Printables.",
   "permissions": ["storage"],
   "host_permissions": [

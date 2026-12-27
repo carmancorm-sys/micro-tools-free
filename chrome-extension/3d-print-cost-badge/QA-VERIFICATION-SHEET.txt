@@ -1,0 +1,12 @@
+QUALITY & PRIVACY VERIFICATION SHEET — 3D Print Cost & Profit Badge v1.0.2 (MakerWorld & Printables)
+Micro-Tools Studio • Audited 2026-12-26
+
+VERIFICATION GATES PASSED:
+- Manifest V3 minimal permissions: storage + makerworld.com / printables.com ONLY
+- Syntax check: node --check passed (content.js, popup.js)
+- Regex unit tests: 3/3 passed (ignores "14h ago", "2d ago", "5m ago" timestamps)
+- SPA navigation: 900ms route watcher + manual re-scan button verified
+- Privacy & tracking: 0 external servers, 0 cookies, 0 telemetry, 0 API keys
+
+NOT OFFERED / DISCLAIMER:
+This browser extension is an estimation utility only. It does NOT constitute medical, legal, investment/financial, tax/CPA, or PE-certified engineering advice. Always verify slicer weights/times, OEM specs, and active marketplace fee schedules before quoting or buying.
