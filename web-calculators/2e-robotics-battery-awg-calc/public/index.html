@@ -85,12 +85,12 @@ function run(){
   const wI=n('wAmps'),len=n('wLen')*2,maxDrop=n('wMaxDrop')/100;
   const sel=Number($('awgSel').value),[mm2]=AWG[sel];
   const ohm=RHO*len/(mm2*1e-6),vd=wI*ohm,vdp=vNom>0?(vd/vNom)*100:0,loss=wI*wI*ohm;
-  let rec=8;
+  let rec=null;
   for(const g of [22,20,18,16,14,12,10,8]){
     const r=RHO*len/(AWG[g][0]*1e-6),dp=vNom>0?(wI*r)/vNom:1;
     if(dp<=maxDrop&&wI<=AWG[g][1]){rec=g;break;}
   }
-  $('kAwg').textContent=`${rec} AWG`;$('kConn').textContent=connFor(wI);$('oConn').textContent=connFor(wI);
+  $('kAwg').textContent=rec!==null?`${rec} AWG`:'>8 AWG (parallel/bus)';$('kConn').textContent=connFor(wI);$('oConn').textContent=connFor(wI);
   $('kDrop').textContent=`${vd.toFixed(2)} V`;$('kDropPct').textContent=`${vdp.toFixed(2)}% of ${vNom.toFixed(1)}V`;
   $('oOhm').textContent=`${ohm.toFixed(4)} Ω`;$('oLoss').textContent=`${loss.toFixed(1)} W`;
   const pass=vdp<=n('wMaxDrop')&&wI<=AWG[sel][1];

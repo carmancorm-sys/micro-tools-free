@@ -128,9 +128,9 @@ function calcTol() {
   });
   const rss = Math.sqrt(vSum), sig = rss / 3;
   const lsl = num('tLSL'), usl = num('tUSL');
-  const yld = sig > 0 ? (normCdf((usl - meanG) / sig) - normCdf((lsl - meanG) / sig)) * 100 : 100;
+  const yld = usl < lsl ? 0 : (sig > 0 ? Math.max(0, Math.min(100, (normCdf((usl - meanG) / sig) - normCdf((lsl - meanG) / sig)) * 100)) : ((meanG >= lsl && meanG <= usl) ? 100 : 0));
   const wcMin = meanG - wc, wcMax = meanG + wc, rssMin = meanG - rss, rssMax = meanG + rss;
-  const status = (wcMin >= lsl && wcMax <= usl) ? ['PASS WC', 'b-ok'] : ((rssMin >= lsl && rssMax <= usl) ? ['PASS RSS', 'b-warn'] : ['OUT OF SPEC', 'b-bad']);
+  const status = usl < lsl ? ['LSL > USL', 'b-bad'] : ((wcMin >= lsl && wcMax <= usl) ? ['PASS WC', 'b-ok'] : ((rssMin >= lsl && rssMax <= usl) ? ['PASS RSS', 'b-warn'] : ['OUT OF SPEC', 'b-bad']));
   $('tMean').textContent = `${meanG.toFixed(3)} mm`;
   $('tNom').textContent = `Nom ${nomG.toFixed(3)} mm`;
   $('tWC').textContent = `${wcMin.toFixed(3)} to ${wcMax.toFixed(3)}`;

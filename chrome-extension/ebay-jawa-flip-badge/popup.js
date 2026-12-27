@@ -1,4 +1,4 @@
-const DEFAULTS = { ebayFeePct: 13.25, ebayFeeFix: 0.30, jawaFeePct: 10.90, jawaFeeFix: 0.30, prepCost: 8.00, shipCost: 16.00, targetMarginPct: 20 };
+const DEFAULTS = { ebayFeePct: 13.6, ebayFeeFix: 0.40, jawaFeePct: 12.0, jawaFeeFix: 0.00, prepCost: 8.00, shipCost: 16.00, targetMarginPct: 20 };
 const KEYS = Object.keys(DEFAULTS);
 const $ = (id) => document.getElementById(id);
 if (typeof chrome !== 'undefined' && chrome.storage?.sync) {

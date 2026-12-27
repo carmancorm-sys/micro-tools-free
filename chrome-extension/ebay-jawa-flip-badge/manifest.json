@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "PC Flip Margin & Max-Buy Badge (eBay & Jawa)",
-  "version": "1.0.1",
-  "description": "Instant net payout, seller fee breakdown & max safe buy price overlay on eBay and Jawa PC hardware listings. Zero tracking, 100% local.",
+  "version": "1.0.2",
+  "description": "Estimated net payout, editable eBay/Jawa seller fee breakdown & max safe buy price overlay on PC hardware listings. Zero tracking, 100% local.",
   "permissions": ["storage"],
   "host_permissions": [
     "https://www.ebay.com/*",

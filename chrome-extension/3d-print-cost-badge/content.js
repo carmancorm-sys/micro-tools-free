@@ -1,4 +1,4 @@
-// v1.0.2 — Smarter MakerWorld & Printables spec extraction + full SPA routing support!
+// v1.0.4 — Smarter MakerWorld & Printables spec extraction + full SPA routing + a11y/clipboard guards!
 // Ignores relative timestamps ("3h ago", "2d ago"), prioritizes print-profile/summary containers,
 // detects async-loaded grams/print time, and supports manual re-scan.
 (() => {
@@ -127,8 +127,8 @@
       <div class="mts-head" id="mts-toggle">
         <span>⚡ 3D Print Cost Est.</span>
         <div>
-          <button class="mts-x" id="mts-rescan" title="Re-scan page">↻</button>
-          <button class="mts-x" id="mts-min" title="Collapse">–</button>
+          <button type="button" class="mts-x" id="mts-rescan" title="Re-scan page" aria-label="Re-scan model page">↻</button>
+          <button type="button" class="mts-x" id="mts-min" title="Collapse" aria-label="Collapse or expand badge">–</button>
         </div>
       </div>
       <div class="mts-body">
@@ -140,8 +140,8 @@
         <div class="mts-row"><span>Break-Even</span><strong id="mts-e">$0.00</strong></div>
         <div class="mts-row mts-rec"><span>Rec. Price (.99)</span><span id="mts-r">$0.00</span></div>
         <div class="mts-row"><span>Est. Net Profit</span><strong id="mts-p">$0.00</strong></div>
-        <button id="mts-copy" style="width:100%;margin-top:7px;padding:5px;border:none;border-radius:6px;background:#14b8a6;color:#05221f;font-weight:800;font-size:11px;cursor:pointer">Copy Quote Summary</button>
-        <div class="mts-note" id="mts-note">Scanning model page...</div>
+        <button type="button" id="mts-copy" aria-label="Copy quote summary" style="width:100%;margin-top:7px;padding:5px;border:none;border-radius:6px;background:#14b8a6;color:#05221f;font-weight:800;font-size:11px;cursor:pointer">Copy Quote Summary</button>
+        <div class="mts-note" id="mts-note">Scanning model page... (estimates only)</div>
       </div>`;
     document.body.appendChild(box);
 
@@ -149,10 +149,12 @@
     document.getElementById('mts-h').addEventListener('input', () => { userEdited = true; updateNumbers(); });
     document.getElementById('mts-copy').addEventListener('click', (e) => {
       e.stopPropagation();
-      const summary = `3D Print Cost Est. (${document.getElementById('mts-g').value}g / ${document.getElementById('mts-h').value}h)\nTrue Cost: ${document.getElementById('mts-c').textContent} | Break-Even: ${document.getElementById('mts-e').textContent}\nRec. Price (.99): ${document.getElementById('mts-r').textContent} | Net Profit: ${document.getElementById('mts-p').textContent}\n${location.href}`;
-      navigator.clipboard?.writeText(summary).then(() => {
-        const b = e.currentTarget; b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Copy Quote Summary'; }, 1600);
-      });
+      const b = e.currentTarget;
+      const summary = `3D Print Cost Est. (${document.getElementById('mts-g').value}g / ${document.getElementById('mts-h').value}h)\nEst. Cost: ${document.getElementById('mts-c').textContent} | Break-Even: ${document.getElementById('mts-e').textContent}\nRec. Price (.99): ${document.getElementById('mts-r').textContent} | Est. Net: ${document.getElementById('mts-p').textContent}\n${location.href}`;
+      const done = (msg) => { b.textContent = msg; setTimeout(() => { b.textContent = 'Copy Quote Summary'; }, 1600); };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(summary).then(() => done('Copied ✓')).catch(() => done('Copy blocked'));
+      } else done('Copy unavailable');
     });
     document.getElementById('mts-rescan').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -189,9 +191,9 @@
     if (parsed.grams > 0) gEl.value = String(parsed.grams);
     if (parsed.hours > 0) hEl.value = String(parsed.hours);
     if (parsed.detected) {
-      nEl.textContent = 'Auto-detected from model — verify vs slicer.';
+      nEl.textContent = 'Auto-detected — verify vs slicer & live fees (est. only).';
     } else if (parsed.partial) {
-      nEl.textContent = 'Partial scan — click ↻ or enter slicer value.';
+      nEl.textContent = 'Partial scan — click ↻ or enter slicer value (est. only).';
     } else {
       nEl.textContent = 'No specs visible yet — click ↻ or enter manually.';
     }
