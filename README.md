@@ -13,16 +13,17 @@ Open-source client-side calculators and a lightweight Chrome extension — **zer
 | **PC Build, PSU & Flip Profit** | [Launch →](https://micro-tools-studio.pages.dev/pc-calc) | Total build budget, PSU headroom (×1.35), \$/FPS value & exact reverse fees for eBay, Jawa & Facebook flips. |
 | **PCVR & Sim-Rig Planner** | [Launch →](https://micro-tools-studio.pages.dev/pcvr-planner) | Per-eye render pixel rate vs 4K@60, wireless/Link bitrate overhead, room-scale playspace check & VR rig budget. |
 
-## Free Chrome Extensions (Manifest V3 — Client-Side, Zero Tracking)
+## Free Chrome Browser Extensions (Manifest V3 — Unpacked `.zip`, Client-Side, Zero Tracking)
+*(Browser extensions only — not standalone desktop apps or paid websites.)*
 - **3D Print Cost & Profit Badge (`v1.0.3`):** [GitHub Release v1.0.3](https://github.com/carmancorm-sys/micro-tools-free/releases/tag/v1.0.3)
   - Adds a collapsible filament cost, wear, failure buffer & `.99` reverse-fee price badge directly on **MakerWorld** and **Printables** model pages (SPA-safe, ignores `"14h ago"` timestamps, includes 1-click **Copy Quote Summary**).
   - Install: unzip → `chrome://extensions` → **Developer mode** → **Load unpacked** → choose `chrome-extension/3d-print-cost-badge`.
 - **eBay & Jawa PC Flip Margin Badge (`v1.0.1`):** [GitHub Release 3b-v1.0.1](https://github.com/carmancorm-sys/micro-tools-free/releases/tag/3b-v1.0.1)
-  - Shows exact eBay (`13.25% + $0.30`) / Jawa (`10.9% + $0.30`) fees, net payout, max safe buy price, and 1-click **Copy Margin Summary** right on hardware listings.
+  - Shows estimated eBay / Jawa seller fees (editable), net payout, max safe buy price, and 1-click **Copy Margin Summary** right on hardware listings.
   - Install: unzip → `chrome://extensions` → **Developer mode** → **Load unpacked** → choose `chrome-extension/ebay-jawa-flip-badge`.
 
-## Optional Offline Excel / Google Sheets Suites
-Zero-macro `.xlsx` workbooks with full SKU/order logs, auto-deducting spool inventory, BOM rollups, PDF Quick-Start Guides & editable fee tables: **[Micro-Tools Studio on Gumroad →](https://carmancorm.gumroad.com/)**
+## Optional Offline Excel / Google Sheets (`.xlsx`) Calculation Suites
+Zero-macro `.xlsx` calculation workbooks (NOT web apps/subscriptions) with full SKU/order logs, auto-deducting spool inventory, BOM rollups, PDF Quick-Start Guides & editable fee tables: **[Micro-Tools Studio on Gumroad →](https://carmancorm.gumroad.com/)**
 
 ## License
 MIT © Micro-Tools Studio
