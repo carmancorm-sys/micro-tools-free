@@ -36,6 +36,7 @@ let stack = [
 
 const $ = (id) => document.getElementById(id);
 const num = (id) => Number($(id).value || 0);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function normCdf(z) {
   const t = 1 / (1 + 0.2316419 * Math.abs(z));
   const d = 0.3989422804014327 * Math.exp(-0.5 * z * z);
@@ -96,13 +97,13 @@ function calcMotor() {
 function renderStackInputs() {
   $('tRows').innerHTML = stack.map((row, i) => `
     <tr>
-      <td><input data-i="${i}" data-k="name" value="${row.name}"/></td>
-      <td><select data-i="${i}" data-k="dir"><option value="1" ${row.dir === 1 ? 'selected' : ''}>+1</option><option value="-1" ${row.dir === -1 ? 'selected' : ''}>-1</option></select></td>
-      <td><input data-i="${i}" data-k="nom" type="number" step="0.01" value="${row.nom}"/></td>
-      <td><input data-i="${i}" data-k="pt" type="number" step="0.01" value="${row.pt}"/></td>
-      <td><input data-i="${i}" data-k="mt" type="number" step="0.01" value="${row.mt}"/></td>
+      <td><input aria-label="Feature name" data-i="${i}" data-k="name" value="${esc(row.name)}"/></td>
+      <td><select aria-label="Direction" data-i="${i}" data-k="dir"><option value="1" ${row.dir === 1 ? 'selected' : ''}>+1</option><option value="-1" ${row.dir === -1 ? 'selected' : ''}>-1</option></select></td>
+      <td><input aria-label="Nominal mm" data-i="${i}" data-k="nom" type="number" step="0.01" value="${Number(row.nom)}"/></td>
+      <td><input aria-label="Plus tolerance mm" data-i="${i}" data-k="pt" type="number" step="0.01" value="${Number(row.pt)}"/></td>
+      <td><input aria-label="Minus tolerance magnitude mm" data-i="${i}" data-k="mt" type="number" step="0.01" value="${Number(row.mt)}"/></td>
       <td id="tm${i}">0</td><td id="tt${i}">0</td>
-      <td><button class="del-btn" data-del="${i}">×</button></td>
+      <td><button type="button" class="del-btn" aria-label="Remove dimension row" data-del="${i}">×</button></td>
     </tr>`).join('');
   $('tRows').querySelectorAll('input,select').forEach((el) => el.addEventListener('input', (e) => {
     const i = Number(e.target.dataset.i), k = e.target.dataset.k;
@@ -176,8 +177,10 @@ function calcBolts() {
 $('bMat').innerHTML = MATERIALS.map((m, i) => `<option value="${i}">${m.name}</option>`).join('');
 $('gumroadLink').href = STORE_LINKS.gumroad;
 document.querySelectorAll('.tab').forEach((btn) => btn.addEventListener('click', () => {
-  document.querySelectorAll('.tab,.tab-pane').forEach((el) => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach((el) => { el.classList.remove('active'); el.setAttribute('aria-selected', 'false'); });
+  document.querySelectorAll('.tab-pane').forEach((el) => el.classList.remove('active'));
   btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
   $('tab-' + btn.dataset.tab).classList.add('active');
 }));
 $('tAdd').addEventListener('click', () => { stack.push({ name: 'New Feature', dir: -1, nom: 1.0, pt: 0.05, mt: 0.05 }); renderStackInputs(); calcTol(); });

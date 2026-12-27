@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>PC Build PSU Wattage, $/FPS &amp; Flip Profit Calculator — Free</title>
-<meta name="description" content="Free client-side PC build PSU wattage headroom calculator (×1.35), $/FPS value tracker, and exact eBay, Jawa, Mercari &amp; Facebook reverse-fee flip profit calculator."/>
+<meta name="description" content="Free client-side PC build PSU wattage headroom estimate (×1.35), $/FPS value tracker, and estimated eBay, Jawa, Mercari &amp; Facebook reverse-fee flip profit calculator."/>
 <style>
 :root{--bg:#0b1120;--p:#111a2e;--b:#26344d;--t:#e2e8f0;--m:#94a3b8;--c:#22d3ee;--g:#22c55e;--a:#f59e0b;--i:#0b1426}
 *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 85% 10%,rgba(34,211,238,.14),transparent 36%),var(--bg);color:var(--t);line-height:1.45}
@@ -24,7 +24,7 @@ input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #334
 </style></head><body><div class="w">
 <header class="hero"><div><span class="pill">FREE TOOL • 100% CLIENT-SIDE • $0 SIGNUP</span>
 <h1>PC Build, <span class="acc">PSU &amp; Flip Profit</span> Calc</h1>
-<p>Check PSU wattage headroom (×1.35), price-per-FPS value, and exact reverse marketplace fees for eBay, Jawa &amp; Facebook flips.</p></div>
+<p>Estimate PSU wattage headroom (×1.35 rule of thumb), price-per-FPS value, and configurable reverse marketplace fees for eBay, Jawa, Mercari &amp; Facebook flips.</p></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn bs" href="/">← All Tools</a><a class="btn bp" href="#upgrade">Get 5-Tab Sheet →</a></div></header>
 <div class="kpis">
   <div class="k"><span>TOTAL BUILD COST</span><strong id="kBuild">$1,072</strong><small id="kFps">$7.77 / FPS</small></div>
@@ -46,13 +46,14 @@ input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #334
   <section class="card"><h2>2. GPU / Rig Flip Reverse-Fee Pricing</h2><div class="f">
     <label>Buy / Parts Total ($)<input id="fBuy" type="number" value="245"/></label><label>Prep / Paste / Box ($)<input id="fPrep" type="number" value="8"/></label>
     <label>Outbound Shipping ($)<input id="fShip" type="number" value="16"/></label><label>Target Net Margin (%)<input id="fMarg" type="number" value="20"/></label>
-    <label style="grid-column:1/-1">Sales Platform<select id="fPlat">
-      <option value="0.1325,0.30">eBay PC Parts/Systems (13.25% + $0.30)</option>
-      <option value="0.1525,0.30">eBay Promoted +2% (15.25% + $0.30)</option>
-      <option value="0.1090,0.30">Jawa.gg (8% + 2.9% + $0.30)</option>
-      <option value="0.1000,0.00">Facebook Shipped / Mercari (10%)</option>
-      <option value="0.0000,0.00">Facebook Local Cash (0%)</option>
-      <option value="0.0349,0.49">PayPal G&amp;S Direct (3.49% + $0.49)</option>
+    <label style="grid-column:1/-1">Sales Platform (US Estimates — Verify Live Fees)<select id="fPlat">
+      <option value="0.1360,0.40,0">eBay PC Parts/Systems est. (13.6% + $0.40, orders &gt;$10)*</option>
+      <option value="0.1560,0.40,0">eBay Promoted +2% est. (15.6% + $0.40)*</option>
+      <option value="0.1200,0.00,0">Jawa.gg est. (12% new seller; ~9%–12% tier)*</option>
+      <option value="0.1000,0.00,0">Mercari Seller Fee est. (10%; buyer pays sep. fee)*</option>
+      <option value="0.1000,0.00,0.8">Facebook Shipped est. (10%, $0.80 min)*</option>
+      <option value="0.0000,0.00,0">Facebook Local Cash (0%)</option>
+      <option value="0.0349,0.49,0">PayPal G&amp;S US est. (3.49% + $0.49)</option>
     </select></label>
   </div><div style="margin-top:12px">
     <div class="row"><span>Total Landed Cost</span><strong id="oCost">$269.00</strong></div>
@@ -62,8 +63,8 @@ input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #334
   </div></section>
 </div>
 <section id="upgrade" class="cta"><div><h2 style="margin:0 0 4px;font-size:17px">Want the 5-tab PC Build &amp; 25-Flip Tracker?</h2><p style="margin:0;color:#cbd5e1;font-size:13px">Track parts, tax, SOLD/LISTED/BUILDING inventory, ROI %, and editable fee schedules offline — zero macros.</p></div>
-<a class="btn bp" href="https://carmancorm.gumroad.com/l/lkvwi" target="_blank" rel="noopener">Get 5-Tab Sheet ($19) →</a></section>
-<footer class="foot">Micro-Tools Studio • Zero login, zero tracking • Exact reverse-fee formula<br/><a style="color:#67e8f9" href="/3d-print-calc">3D Print Calc</a> · <a style="color:#67e8f9" href="/meche-robotics-calc">MechE &amp; Robotics Calc</a> · <a style="color:#67e8f9" href="/pcvr-planner">PCVR Planner</a> · <a style="color:#67e8f9" href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener">GitHub</a></footer>
+<a class="btn bp" href="https://carmancorm.gumroad.com/l/lkvwi" target="_blank" rel="noopener noreferrer">Get 5-Tab Sheet ($19) →</a></section>
+<footer class="foot">Micro-Tools Studio • Zero tracking cookies • Estimates only (PSU transient specs &amp; marketplace fees vary by GPU/region/tax — verify live schedules)<br/>Third-party brands belong to their respective owners; not affiliated with or endorsed by any listed brand.<br/><a style="color:#67e8f9" href="/3d-print-calc">3D Print Calc</a> · <a style="color:#67e8f9" href="/print-batch-calc">Print Farm Batch Calc</a> · <a style="color:#67e8f9" href="/meche-robotics-calc">MechE &amp; Robotics Calc</a> · <a style="color:#67e8f9" href="/battery-awg-calc">LiPo &amp; AWG Calc</a> · <a style="color:#67e8f9" href="/pcvr-planner">PCVR Planner</a> · <a style="color:#67e8f9" href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener noreferrer">GitHub</a> · <a style="color:#67e8f9" href="/privacy">Privacy</a> · <a style="color:#67e8f9" href="/terms">Terms &amp; Disclaimers</a></footer>
 </div><script>
 const $=id=>document.getElementById(id),n=id=>Number($(id).value||0),fmt=v=>Number.isFinite(v)?`$${v.toFixed(2)}`:'N/A';
 function run(){
@@ -73,11 +74,13 @@ function run(){
   $('kBuild').textContent=`$${Math.round(bCost).toLocaleString()}`;$('kFps').textContent=`${fmt(cpf)} / FPS`;
   $('kPsu').textContent=`${psu}W`;$('kWatts').textContent=`${Math.round(w)}W peak`;
   $('oRaw').textContent=`${Math.round(raw)}W`;$('oPsu').textContent=`${psu}W`;$('oFps').textContent=fmt(cpf);
-  const [fp,ff]=$('fPlat').value.split(',').map(Number),tot=n('fBuy')+n('fPrep')+n('fShip'),m=n('fMarg')/100;
-  const be=(tot+ff)/(1-fp),den=1-fp-m,ex=den>0?(tot+ff)/den:Infinity,rec=Number.isFinite(ex)?Math.ceil(ex)-0.01:Infinity;
-  const fees=Number.isFinite(rec)?rec*fp+ff:NaN,net=Number.isFinite(rec)?rec-fees-tot:NaN,roi=tot>0?net/tot:0;
-  $('kRec').textContent=fmt(rec);$('kBe').textContent=`BE ${fmt(be)}`;$('kNet').textContent=fmt(net);$('kRoi').textContent=Number.isFinite(roi)?`${(roi*100).toFixed(1)}% ROI`:'Invalid';
-  $('oCost').textContent=fmt(tot);$('oBe').textContent=fmt(be);$('oFees').textContent=fmt(fees);$('oRec').textContent=fmt(rec);
+  const [fp,ff,minFee=0]=$('fPlat').value.split(',').map(Number),tot=n('fBuy')+n('fPrep')+n('fShip'),m=n('fMarg')/100;
+  const beMin=Math.max((tot+ff)/(1-fp),tot+minFee);
+  const den=1-fp-m,ex=den>0?Math.max((tot+ff)/den,(tot+minFee)/Math.max(0.01,1-m)):Infinity;
+  const rec=Number.isFinite(ex)?Math.ceil(ex)-0.01:Infinity;
+  const fees=Number.isFinite(rec)?Math.max(minFee,rec*fp+ff):NaN,net=Number.isFinite(rec)?rec-fees-tot:NaN,roi=tot>0?net/tot:0;
+  $('kRec').textContent=fmt(rec);$('kBe').textContent=`BE ${fmt(beMin)}`;$('kNet').textContent=fmt(net);$('kRoi').textContent=Number.isFinite(roi)?`${(roi*100).toFixed(1)}% ROI`:'Invalid';
+  $('oCost').textContent=fmt(tot);$('oBe').textContent=fmt(beMin);$('oFees').textContent=fmt(fees);$('oRec').textContent=fmt(rec);
 }
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',run));run();
 </script></body></html>

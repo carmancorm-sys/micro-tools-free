@@ -5,7 +5,7 @@
   --border: #26344d;
   --text: #e2e8f0;
   --muted: #94a3b8;
-  --indigo: #6366f1;
+  --indigo: #4f46e5;
   --sky: #38bdf8;
   --green: #22c55e;
   --amber: #f59e0b;
@@ -86,7 +86,8 @@ input, select {
 .cta h2 { margin: 0 0 4px; font-size: 17px; }
 .cta p { margin: 0; color: #cbd5e1; font-size: 13px; max-width: 620px; }
 .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
-.foot { margin-top: 20px; text-align: center; font-size: 12px; color: var(--muted); }
+a { color: #a5b4fc; }
+.foot { margin-top: 20px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.7; }
 @media (max-width: 860px) {
   .kpi-row { grid-template-columns: repeat(2, 1fr); }
   .grid, .fields.three { grid-template-columns: 1fr; }

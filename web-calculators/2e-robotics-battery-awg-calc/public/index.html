@@ -25,7 +25,7 @@ input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #334
 </style></head><body><div class="w">
 <header class="hero"><div><span class="pill">FREE ROBOTICS TOOL • ZERO LOGIN • CLIENT-SIDE</span>
 <h1>LiPo Runtime &amp; <span class="acc">AWG Wire Gauge</span> Calc</h1>
-<p>Size robot battery packs, verify continuous &amp; peak C-rating limits, and pick the exact copper AWG wire gauge to prevent voltage brownouts.</p></div>
+<p>Estimate robot battery runtime, check C-rating limits, and select open-air silicone AWG wire gauge references to reduce voltage brownouts.</p></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn bs" href="/">← All Tools</a><a class="btn bp" href="/meche-robotics-calc">Motor &amp; Gear Calc →</a></div></header>
 <div class="kpis">
   <div class="k g"><span>EST. RUNTIME (80% DOD)</span><strong id="kRun">0 min</strong><small id="kWh">0 Wh usable</small></div>
@@ -66,13 +66,13 @@ input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #334
   </div></section>
 </div>
 <section class="cta"><div><h2 style="margin:0 0 4px;font-size:17px">Pair with Mechanical Sizing &amp; Tolerance Stack-Ups</h2><p style="margin:0;color:#cbd5e1;font-size:13px">Full 6-tab zero-macro MechE &amp; Robotics Suite (Motor/Gear Sweep, ASME Y14.5 Stack-Up, Beam Deflection &amp; ISO M2–M12 Torque).</p></div>
-<a class="btn bp" href="https://carmancorm.gumroad.com/l/jhegqr" target="_blank" rel="noopener">Get MechE Suite ($29) →</a></section>
-<footer class="foot">Preliminary sizing reference only • Verify ampacity &amp; thermal ratings • Built by <strong>Micro-Tools Studio</strong><br/><a href="/3d-print-calc">3D Print Calc</a> · <a href="/meche-robotics-calc">MechE &amp; Robotics Calc</a> · <a href="/print-batch-calc">Print Farm Batch Calc</a> · <a href="/pc-calc">PC Build &amp; Flip Calc</a> · <a href="/pcvr-planner">PCVR Planner</a> · <a href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener">GitHub</a></footer>
+<a class="btn bp" href="https://carmancorm.gumroad.com/l/jhegqr" target="_blank" rel="noopener noreferrer">Get MechE Suite ($29) →</a></section>
+<footer class="foot">Hobbyist / educational estimate only — <strong>not NEC Table 310.16 or UL ampacity</strong>. Verify insulation temp rating, bundling, fusing/BMS &amp; LiPo fire safety against manufacturer datasheets.<br/>Third-party brands belong to their respective owners; not affiliated with or endorsed by any listed brand. Built by <strong>Micro-Tools Studio</strong>.<br/><a href="/3d-print-calc">3D Print Calc</a> · <a href="/print-batch-calc">Print Farm Batch Calc</a> · <a href="/meche-robotics-calc">MechE &amp; Robotics Calc</a> · <a href="/pc-calc">PC Build &amp; Flip Calc</a> · <a href="/pcvr-planner">PCVR Planner</a> · <a href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms &amp; Disclaimers</a></footer>
 </div><script>
 const AWG={22:[0.326,5],20:[0.518,8],18:[0.823,12],16:[1.309,18],14:[2.081,27],12:[3.309,38],10:[5.261,55],8:[8.367,80]};
 const RHO=1.68e-8;
 const $=id=>document.getElementById(id),n=id=>Number($(id).value||0);
-function connFor(a){return a<=15?'XT30 / JST':a<=45?'XT60':a<=80?'XT90':'AS150 / Anderson 120A';}
+function connFor(a){return a<=15?'XT30 (≤15A cont)':a<=30?'XT60 (≤30A cont)':a<=45?'XT90 (≤45A cont)':'AS150 / Anderson / QS8';}
 function run(){
   const s=Number($('cells').value),vNom=s*3.7,ah=n('mah')/1000,wh=ah*vNom,uWh=wh*(n('dod')/100);
   const avgI=n('iDrive')*(n('duty')/100)+n('iElec'),maxC=ah*n('cRate');

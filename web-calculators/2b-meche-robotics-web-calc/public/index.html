@@ -21,11 +21,11 @@
       </div>
     </header>
 
-    <nav class="tabs no-print">
-      <button class="tab active" data-tab="motor">Motor &amp; Gear Sizing</button>
-      <button class="tab" data-tab="tol">Tolerance Stack-Up</button>
-      <button class="tab" data-tab="beam">Beam Deflection</button>
-      <button class="tab" data-tab="bolt">ISO Bolt Torque</button>
+    <nav class="tabs no-print" role="tablist" aria-label="Calculator modules">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="motor">Motor &amp; Gear Sizing</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="tol">Tolerance Stack-Up</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="beam">Beam Deflection</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="bolt">ISO Bolt Torque</button>
     </nav>
 
     <!-- MOTOR TAB -->
@@ -138,14 +138,15 @@
         <p>Take it offline on corporate IT laptops — includes full editable Materials library, live unit converter, 1-page PDF Engineering Reference, and auditable standard formulas.</p>
       </div>
       <div class="cta-btns">
-        <a id="gumroadLink" class="btn-primary" href="https://carmancorm.gumroad.com/l/jhegqr" target="_blank" rel="noopener">Get Full Suite on Gumroad ($29)</a>
-        <a class="btn-secondary" href="https://carmancorm.gumroad.com/l/wohasw" target="_blank" rel="noopener">Save $9: Maker + Robotics Bundle ($39)</a>
+        <a id="gumroadLink" class="btn-primary" href="https://carmancorm.gumroad.com/l/jhegqr" target="_blank" rel="noopener noreferrer">Get Full Suite on Gumroad ($29)</a>
+        <a class="btn-secondary" href="https://carmancorm.gumroad.com/l/wohasw" target="_blank" rel="noopener noreferrer">Save $9: Maker + Robotics Bundle ($39)</a>
         <a id="hubLink" class="btn-secondary" href="/">All Free Calculators</a>
       </div>
     </section>
 
-    <footer class="foot">Preliminary sizing &amp; educational reference only • Validate critical designs with FEA &amp; physical testing • Built by <strong>Micro-Tools Studio</strong><br />
-    <a href="/3d-print-calc">3D Print &amp; AMS Calc</a> · <a href="/pc-calc">PC Build &amp; Flip Calc</a> · <a href="/pcvr-planner">PCVR Planner</a> · <a href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener">Open-Source on GitHub</a></footer>
+    <footer class="foot">Preliminary sizing &amp; educational reference only (not PE-certified) • Validate critical designs with licensed engineering, FEA &amp; physical testing • Built by <strong>Micro-Tools Studio</strong><br />
+    Third-party brands &amp; standards referenced descriptively; not affiliated with or endorsed by ASME, ISO, DIN, or any listed brand.<br />
+    <a href="/3d-print-calc">3D Print &amp; AMS Calc</a> · <a href="/print-batch-calc">Print Farm Batch Calc</a> · <a href="/battery-awg-calc">LiPo &amp; AWG Calc</a> · <a href="/pc-calc">PC Build &amp; Flip Calc</a> · <a href="/pcvr-planner">PCVR Planner</a> · <a href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms &amp; Disclaimers</a></footer>
   </div>
   <script src="app.js"></script>
 </body>

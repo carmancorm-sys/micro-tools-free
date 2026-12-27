@@ -33,12 +33,12 @@ input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #334
 </div>
 <div class="grid">
   <section class="card"><h2>1. Headset, Render Scale &amp; Network</h2><div class="f">
-    <label style="grid-column:1/-1">Headset Preset<select id="hmd">
-      <option value="2064,2208,90,499">Meta Quest 3 (2064×2208 / eye)</option>
-      <option value="1832,1920,90,299">Meta Quest 3S (1832×1920 / eye)</option>
-      <option value="2000,2040,90,399">PSVR2 w/ PC Adapter (2000×2040)</option>
-      <option value="1440,1600,120,999">Valve Index (1440×1600 / eye)</option>
-      <option value="2560,2560,90,1019">Bigscreen Beyond (2560×2560 / eye)</option>
+    <label style="grid-column:1/-1">Headset Preset (Illustrative Pricing — Verify Retail)<select id="hmd">
+      <option value="2064,2208,90,600">Meta Quest 3 512GB (2064×2208/eye, est. $599.99)</option>
+      <option value="1832,1920,90,350">Meta Quest 3S 128GB (1832×1920/eye, est. $349.99)</option>
+      <option value="2000,2040,90,460">PSVR2 w/ PC Adapter (2000×2040, est. $460; adapter $59.99)</option>
+      <option value="1440,1600,120,999">Valve Index (1440×1600/eye, hist. MSRP $999; check stock)</option>
+      <option value="2560,2560,90,1019">Bigscreen Beyond 2 (2560×2560/eye, est. $1,019 headset only)</option>
     </select></label>
     <label>Render Scale (%)<input id="scale" type="number" step="5" value="125"/></label>
     <label>Refresh Rate (Hz)<select id="hz"><option>72</option><option selected>90</option><option>120</option></select></label>
@@ -53,7 +53,7 @@ input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #334
     <label>Room Width (ft)<input id="rmW" type="number" step="0.5" value="9.0"/></label>
     <label>Room Length (ft)<input id="rmL" type="number" step="0.5" value="10.0"/></label>
     <label>Wall Buffer Margin (ft)<input id="buf" type="number" step="0.5" value="1.5"/></label>
-    <label>Headset Cost ($)<input id="cHmd" type="number" value="499"/></label>
+    <label>Headset Cost ($)<input id="cHmd" type="number" value="600"/></label>
     <label>Headstrap / Battery ($)<input id="cStrap" type="number" value="79"/></label>
     <label>Dedicated Router / Cable ($)<input id="cNet" type="number" value="129"/></label>
     <label>Base Stations / Trackers ($)<input id="cTrack" type="number" value="0"/></label>
@@ -61,10 +61,10 @@ input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #334
   </div><div style="margin-top:12px">
     <div class="row"><span>Clear Playspace (W × L)</span><strong id="oDims">0 × 0 ft</strong></div>
     <div class="row"><span>Room-Scale Check (≥ 6.5 × 5 ft)</span><strong id="oRoom">PASS</strong></div>
-    <div class="row hl"><span>Total Accessory + Headset Budget</span><span id="oBud">$707</span></div>
+    <div class="row hl"><span>Total Accessory + Headset Budget</span><span id="oBud">$808</span></div>
   </div></section>
 </div>
-<footer class="foot">Micro-Tools Studio • Free VR &amp; tech tool • <a style="color:#c4b5fd" href="https://carmancorm.gumroad.com/" target="_blank" rel="noopener">Explore Storefront</a><br/><a style="color:#c4b5fd" href="/3d-print-calc">3D Print Calc</a> · <a style="color:#c4b5fd" href="/meche-robotics-calc">MechE &amp; Robotics Calc</a> · <a style="color:#c4b5fd" href="/pc-calc">PC Build &amp; Flip Calc</a> · <a style="color:#c4b5fd" href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener">GitHub</a></footer>
+<footer class="foot">Micro-Tools Studio • Zero tracking cookies • Safety note: clear physical/trip/overhead hazards &amp; follow headset Guardian/Chaperone guidance; MSRP &amp; specs illustrative.<br/>Third-party brands belong to their respective owners; not affiliated with or endorsed by any listed brand.<br/><a style="color:#c4b5fd" href="/3d-print-calc">3D Print Calc</a> · <a style="color:#c4b5fd" href="/print-batch-calc">Print Farm Batch Calc</a> · <a style="color:#c4b5fd" href="/meche-robotics-calc">MechE &amp; Robotics Calc</a> · <a style="color:#c4b5fd" href="/battery-awg-calc">LiPo &amp; AWG Calc</a> · <a style="color:#c4b5fd" href="/pc-calc">PC Build &amp; Flip Calc</a> · <a style="color:#c4b5fd" href="https://carmancorm.gumroad.com/" target="_blank" rel="noopener noreferrer">Storefront</a> · <a style="color:#c4b5fd" href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener noreferrer">GitHub</a> · <a style="color:#c4b5fd" href="/privacy">Privacy</a> · <a style="color:#c4b5fd" href="/terms">Terms &amp; Disclaimers</a></footer>
 </div><script>
 const $=id=>document.getElementById(id),n=id=>Number($(id).value||0);
 function run(){

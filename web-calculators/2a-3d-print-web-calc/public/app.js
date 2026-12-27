@@ -29,12 +29,12 @@ const FILAMENTS = [
 ];
 
 const PLATFORMS = [
-  { name: 'Etsy Standard (9.5% + $0.45)', pct: 0.095, fixed: 0.45 },
-  { name: 'Etsy + Offsite Ads 12% (21.5% + $0.45)', pct: 0.215, fixed: 0.45 },
-  { name: 'Etsy + Offsite Ads 15% (24.5% + $0.45)', pct: 0.245, fixed: 0.45 },
-  { name: 'Gumroad Direct (10%)', pct: 0.10, fixed: 0.00 },
-  { name: 'Lemon Squeezy (5% + $0.50)', pct: 0.05, fixed: 0.50 },
-  { name: 'Local / Craft Fair Card (2.6% + $0.10)', pct: 0.026, fixed: 0.10 },
+  { name: 'Etsy Standard US est. (9.5% + $0.45)*', pct: 0.095, fixed: 0.45 },
+  { name: 'Etsy + Offsite Ads 12% US est. (21.5% + $0.45)*', pct: 0.215, fixed: 0.45 },
+  { name: 'Etsy + Offsite Ads 15% US est. (24.5% + $0.45)*', pct: 0.245, fixed: 0.45 },
+  { name: 'Gumroad Direct est. (12.9% + $0.80 incl. card)', pct: 0.129, fixed: 0.80 },
+  { name: 'Lemon Squeezy US card base est. (5% + $0.50)*', pct: 0.05, fixed: 0.50 },
+  { name: 'Local / Craft Fair Card est. (2.6% + $0.10)', pct: 0.026, fixed: 0.10 },
   { name: 'Wholesale / Cash (0%)', pct: 0.00, fixed: 0.00 },
 ];
 
@@ -130,7 +130,7 @@ function render() {
     ['Shipping Included', money(s.shipActual), ''],
     ['TRUE LANDED COST', money(r.trueCost), 'hl'],
     [`Platform Fees (${(r.pl.pct * 100).toFixed(1)}% + ${money(r.pl.fixed)})`, money(r.fees), ''],
-    ['Exact Target-Margin Price', money(r.exactPrice), ''],
+    ['Target-Margin Price (Est.)', money(r.exactPrice), ''],
   ].map(([k, v, cls]) => `<tr class="${cls}"><td>${k}</td><td>${v}</td></tr>`).join('');
 
   $('tWhole').textContent = money(r.wholesale);

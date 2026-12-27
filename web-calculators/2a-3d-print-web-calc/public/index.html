@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>3D Print Cost, Bambu AMS Waste &amp; Etsy Reverse-Fee Calculator</title>
-  <meta name="description" content="Free client-side 3D printing pricing calculator with Bambu AMS purge waste, prime tower, printer depreciation, electricity, failure buffer, and exact Etsy reverse-fee math." />
+  <meta name="description" content="Free client-side 3D printing pricing calculator with Bambu AMS purge waste, prime tower, printer depreciation, electricity, failure buffer, and estimated Etsy reverse-fee math." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,7 +13,7 @@
       <div>
         <span class="pill">FREE TOOL • 100% CLIENT-SIDE • $0 SIGNUP</span>
         <h1>3D Print Cost &amp; <span class="accent">AMS Waste</span> Calculator</h1>
-        <p>Price Bambu Lab, Prusa &amp; Creality prints accurately — including purge waste, prime towers, failure buffer, wear &amp; exact reverse marketplace fees.</p>
+        <p>Estimate pricing for Bambu Lab, Prusa &amp; Creality prints — including purge waste, prime towers, failure buffer, wear &amp; configurable reverse marketplace fees.</p>
       </div>
       <div class="hero-actions no-print">
         <button id="btnPrint" class="btn-secondary">Export PDF Quote</button>
@@ -80,18 +80,19 @@
     <section id="upgrade" class="cta no-print">
       <div>
         <h2>Want the full 6-tab Profit &amp; Inventory Suite?</h2>
-        <p>Track <strong>25+ SKUs side-by-side</strong>, spool stock with automatic <code>LOW STOCK</code> alerts, editable printer &amp; filament libraries, and custom platform fee tables — <strong>zero macros</strong> (Excel + Google Sheets + 1-page PDF Guide).</p>
+        <p>Check <strong>25+ SKUs side-by-side</strong>, spool stock with automatic <code>LOW STOCK</code> alerts, editable printer &amp; filament libraries, and custom platform fee tables — <strong>zero macros</strong> (Excel + Google Sheets + 1-page PDF Guide).</p>
       </div>
       <div class="cta-btns">
-        <a id="gumroadLink" class="btn-primary" href="https://carmancorm.gumroad.com/l/kpyvlr" target="_blank" rel="noopener">Get Full Suite on Gumroad ($19)</a>
-        <a class="btn-secondary" href="https://carmancorm.gumroad.com/l/wohasw" target="_blank" rel="noopener">Save $9: Maker + Robotics Bundle ($39)</a>
+        <a id="gumroadLink" class="btn-primary" href="https://carmancorm.gumroad.com/l/kpyvlr" target="_blank" rel="noopener noreferrer">Get Full Suite on Gumroad ($19)</a>
+        <a class="btn-secondary" href="https://carmancorm.gumroad.com/l/wohasw" target="_blank" rel="noopener noreferrer">Save $9: Maker + Robotics Bundle ($39)</a>
         <a id="hubLink" class="btn-secondary" href="/">All Free Calculators</a>
       </div>
     </section>
 
     <footer class="foot">
-      Built by <strong>Micro-Tools Studio</strong> • Zero tracking, zero backend • Exact formula: <code>(Cost + FixedFees) / (1 − Fee% − Margin%)</code><br />
-      <a href="/meche-robotics-calc">MechE &amp; Robotics Calc</a> · <a href="/pc-calc">PC Build &amp; Flip Calc</a> · <a href="/pcvr-planner">PCVR Planner</a> · <a href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener">Open-Source on GitHub</a>
+      Built by <strong>Micro-Tools Studio</strong> • Zero tracking cookies • Client-side estimates only (not tax/financial advice; verify live platform fees) • Formula: <code>(Cost + FixedFees) / (1 − Fee% − Margin%)</code><br />
+      <span class="tm">Third-party trademarks belong to their respective owners; not affiliated with or endorsed by any listed brand.</span><br />
+      <a href="/print-batch-calc">Print Farm Batch Calc</a> · <a href="/meche-robotics-calc">MechE &amp; Robotics Calc</a> · <a href="/battery-awg-calc">LiPo &amp; AWG Calc</a> · <a href="/pc-calc">PC Build &amp; Flip Calc</a> · <a href="/pcvr-planner">PCVR Planner</a> · <a href="https://github.com/carmancorm-sys/micro-tools-free" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms &amp; Disclaimers</a>
     </footer>
   </div>
   <script src="app.js"></script>
